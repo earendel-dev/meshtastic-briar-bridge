@@ -1,0 +1,14 @@
+# Validated Windows runtime dependencies; development uses Python 3.14.
+bleak==3.0.2
+meshtastic==2.7.11
+pypubsub==4.0.7
+psutil==7.2.2
+PySide6==6.12.0
+cryptography==50.0.2
+zeroconf==0.154.0
+PGPy==0.6.0
+standard-imghdr==3.13.0
+httpx[socks]==0.28.1
+qrcode==8.2
+zxing-cpp==3.1.1
+websockets==16.0
