@@ -2,6 +2,89 @@
 
 Connect Briar communities to a Meshtastic radio network through a Windows computer running the official Briar Core codebase with Windows integration patches. A local Wi-Fi access point can gather phone users without Internet; the gateway supplies the radio. Private and forum routes are independent.
 
+## ⚠️ SECURITY & PRIVACY WARNING
+
+> [!WARNING]
+> Read this section before downloading, installing, or using the bridge.
+
+### 1. The bridge is a trust boundary
+
+The Windows bridge receives messages from the selected Briar contact
+or forum. The bridge process can read forwarded message text in plaintext. It
+passes the text to the Meshtastic radio for transmission. The private route
+addresses a specific recipient node and encrypts the message using Meshtastic
+PKI. An encrypted public route uses the selected channel's shared key. Anyone
+with that key can read the messages. An open channel carries the payload unencrypted. In the
+reverse direction, the radio hands readable text to the bridge for forwarding to
+Briar. [Meshtastic encryption](https://meshtastic.org/docs/overview/encryption/)
+
+**End-to-end encryption does not carry over from the original sender to the final
+recipient across the Briar and Meshtastic networks.** The bridge handles the
+message as an endpoint and sends a new message on the destination network.
+Treat the Windows computer, its operating system, its operator, and anyone with
+access to the running bridge process as trusted.
+
+### 2. Meshtastic radio metadata is visible
+
+Even when the payload is encrypted, a passive observer with suitable radio
+equipment can detect transmissions, measure their timing, duration and signal
+characteristics, and observe packet sizes, traffic volume and repeated packets.
+
+Depending on the packet type and radio firmware version, the unencrypted
+Meshtastic LoRa header can expose these values.
+
+- Sender and destination node IDs (`from`, `to`), including a broadcast destination.
+- Packet ID (`id`).
+- Channel hash (`channel`) for channel traffic.
+- Remaining and original hop limits (`hop_limit`, `hop_start`).
+- Short routing hints for the next hop and the transmitting node (`next_hop`,
+  `relay_node`), when provided.
+- Acknowledgment request flag (`want_ack`).
+
+RSSI (received signal strength indication) and SNR (signal-to-noise ratio) are
+measurements made by the receiving equipment. They are separate from the
+over-the-air header. [Meshtastic radio packet format](https://meshtastic.org/docs/overview/mesh-algo/#layer-1-unreliable-zero-hop-messaging)
+
+### 3. Radio direction finding and physical location
+
+**Message encryption leaves radio emissions detectable and offers no protection
+against radio direction finding.** With suitable equipment, including directional
+antennas, an observer can estimate the direction of a transmitter. Repeated
+transmissions and measurements from multiple locations may allow the observer to
+locate the device. Accuracy depends on the equipment, terrain, transmitter power,
+signal propagation, and the number of observation points.
+
+### 4. Traffic analysis and activity correlation
+
+Without decrypting messages, an observer can use transmission timing, volume,
+repeated packets and visible routing hints to infer which nodes appear active or
+quiet, correlate activity across nodes, and estimate how often they communicate.
+That may reveal patterns or suggest a tentative map of which nodes interact.
+These are inferences from metadata. They may be incomplete and cannot by
+themselves reliably identify the people involved or establish what they said.
+
+### 5. No guarantee of anonymity
+
+Using Briar with Meshtastic gives no guarantee of anonymity or of protection
+against radio detection, direction finding, traffic analysis or correlation of
+node activity. **Do not rely on this bridge for physical safety or to conceal
+your location or the fact that you are communicating.**
+
+### 6. Security recommendations
+
+- Keep confidential messages off open channels and channels that use the factory
+  preset key. The factory key is public.
+- For private messages, address an individual node using Meshtastic PKI and verify
+  the recipient's public key through a trusted channel.
+- Share location coordinates and telemetry only when needed.
+- Run the bridge only on a trusted computer and restrict access to it.
+- Restrict access to logs, backups, and application data.
+- Where supported, connect the bridge to the radio over USB/COM or a trusted,
+  isolated local network. The Meshtastic Wi-Fi client link can carry decrypted text.
+
+**Use the bridge only if you can trust the computer with the forwarded text and
+accept that radio metadata can remain visible even when the content is encrypted.**
+
 **Alpha 0.000 · Windows x64**
 
 [Download](https://github.com/earendel-dev/meshtastic-briar-bridge/releases) · [Setup and deployment](docs/DEPLOYMENT.md)
