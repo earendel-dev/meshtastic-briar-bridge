@@ -1,0 +1,27 @@
+{
+  "java": {
+    "vendor": "Eclipse Temurin",
+    "version": "17.0.21+9",
+    "repository": "adoptium/temurin17-binaries",
+    "tag": "jdk-17.0.21+9",
+    "archive": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.21_9.zip",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21_9.zip",
+    "sha256": "98518ecf554465057ee5509462631deeee374bc368c12a411d225cd29381f84b",
+    "root": "jdk-17.0.21+9"
+  },
+  "gradle": {
+    "version": "8.14.3",
+    "repository": "gradle/gradle-distributions",
+    "tag": "v8.14.3",
+    "archive": "gradle-8.14.3-bin.zip",
+    "url": "https://downloads.gradle.org/distributions/gradle-8.14.3-bin.zip",
+    "sha256": "bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531"
+  },
+  "briar": {
+    "repository": "https://code.briarproject.org/briar/briar.git",
+    "mirror": "https://github.com/briar/briar.git",
+    "commit": "7bef91d8bcbc3c310fee61665e45bb824bc3be8a",
+    "desktop_reference": "https://code.briarproject.org/briar/briar-desktop.git",
+    "desktop_commit": "01544c6b2790e39c45f22a301da2fda7f329814c"
+  }
+}

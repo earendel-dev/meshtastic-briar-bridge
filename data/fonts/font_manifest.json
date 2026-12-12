@@ -1,0 +1,13 @@
+{
+  "font": "Geist Mono",
+  "source_commit": "cc1fb178e2f33841cf026efbfbae27457f1c7763",
+  "source_base": "https://raw.githubusercontent.com/permissionlesstech/bitchat-android/cc1fb178e2f33841cf026efbfbae27457f1c7763/app/src/main/res/font/",
+  "license_url": "https://raw.githubusercontent.com/vercel/geist-font/ef2597cfc42f4797676df105517ccc0a1cfa6569/OFL.txt",
+  "files": {
+    "geist_mono_regular.ttf": "42d8ad2e610238e64e8abfcde3037c63f7850a73928742b7ab7229d897bcb155",
+    "geist_mono_medium.ttf": "90b15711dc3779b2e64e8aff5228154dd019a90bce4947549c4a8a8a43f2ac25",
+    "geist_mono_semibold.ttf": "8b6e127117b03046495b40d4227de66bf5f81f7fe2f4546ee578e89738052314",
+    "geist_mono_bold.ttf": "ea1cabb4d152088721b5e0b1865bb43c75c1b2d468384a551e0958e53d4fa370",
+    "OFL.txt": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17"
+  }
+}
