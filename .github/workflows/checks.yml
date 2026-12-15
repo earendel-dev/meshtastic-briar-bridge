@@ -1,0 +1,36 @@
+name: Offline checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Storage, routing and lifecycle regressions
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -X utf8 -m unittest discover -s tests -v
+      - name: Source contracts
+        run: python -X utf8 tools/check_source.py
+      - name: English source, history and publication metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 tools/check_language.py --history --remote
+      - name: Whitespace
+        run: git diff --check

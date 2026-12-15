@@ -1,0 +1,25 @@
+# Runtime data and protected accounts
+*.config
+*.history
+*.log
+*.lock
+AI_PROJECT_GUIDE.md
+
+# Development inputs and generated artifacts
+/work/
+/vendor/
+/var/
+/build/
+/dist/
+/.venv/
+__pycache__/
+*.py[cod]
+*.exe
+*.jar
+*.zip
+
+# Editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
